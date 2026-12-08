@@ -129,8 +129,8 @@ function HeaderBar({ pathname }: { pathname: string | null }) {
 
             <DesktopNav tone={barTone} active={active} home={home} framed={framed} />
 
-            <div className="relative flex items-center">
-              <div className={open ? "block" : "hidden lg:block"}>
+            <div className="relative flex items-center gap-2">
+              <div className={open ? "flex" : "hidden lg:flex"}>
                 <LanguageSwitcher dark={dark} />
               </div>
               {onContact ? null : (
