@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { useLanguage } from "#language";
+import Link from "@/i18n/link";
 import { ArrowUpRightIcon, CheckIcon, ServiceIcon } from "@/components/ui/icons";
 import { briefCopy } from "@/content/brief";
 import { serviceByKey, type ServiceKey } from "@/content/services";
@@ -113,22 +114,26 @@ const serviceKeys = new Set<string>(["branding", "strategie", "contenu", "web", 
 
 /** The five services as large tiles (icon + what it covers), plus a dashed "advise me" tile. */
 export function NeedTiles({ labelledBy }: { labelledBy: string }) {
+  const { translate } = useLanguage();
+  const localFormCopy = translate(formCopy);
+  const localNeedOptions = translate(needOptions);
+  const localServiceByKey = translate(serviceByKey);
   const f = useBriefField("needs");
   const invalid = Boolean(f.message);
   return (
     <fieldset aria-labelledby={labelledBy} aria-describedby={describedBy(f.hintId, f.message && f.errorId)}>
-      <FieldHint id={f.hintId}>{formCopy.fields.needs.hint}</FieldHint>
+      <FieldHint id={f.hintId}>{localFormCopy.fields.needs.hint}</FieldHint>
       {/* Above the tiles: below them, it would land far off screen on phones */}
       <FieldError id={f.errorId} message={f.message} />
       <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-        {needOptions.map((o) => {
-          const service = serviceKeys.has(o.value) ? serviceByKey[o.value as ServiceKey] : null;
-          const covers = service ? service.deliverables.slice(0, 3).join(" · ") : formCopy.adviceHint;
+        {localNeedOptions.map((o) => {
+          const service = serviceKeys.has(o.value) ? localServiceByKey[o.value as ServiceKey] : null;
+          const covers = service ? service.deliverables.slice(0, 3).join(" · ") : localFormCopy.adviceHint;
           return (
             <label
               key={o.value}
               className={cn(
-                "group/choice relative flex cursor-pointer select-none items-start gap-3.5 rounded-[1.25rem] p-4 pr-12",
+                "group/choice relative flex cursor-pointer select-none items-start gap-3.5 rounded-[1.25rem] p-4 pe-12",
                 "text-navy transition-[background-color,color,box-shadow,border-color,scale] duration-300 ease-[var(--ease-out-expo)] active:scale-[0.985]",
                 "has-[:checked]:bg-navy has-[:checked]:text-white",
                 service
@@ -167,7 +172,7 @@ export function NeedTiles({ labelledBy }: { labelledBy: string }) {
                   {covers}
                 </span>
               </span>
-              <Mark shape="square" className="absolute right-4 top-4 group-has-[:checked]/choice:ring-coral" />
+              <Mark shape="square" className="absolute end-4 top-4 group-has-[:checked]/choice:ring-coral" />
             </label>
           );
         })}
@@ -177,6 +182,9 @@ export function NeedTiles({ labelledBy }: { labelledBy: string }) {
 }
 
 export function ConsentField() {
+  const { translate } = useLanguage();
+  const localBriefCopy = translate(briefCopy);
+  const localFormCopy = translate(formCopy);
   const f = useBriefField("consent");
   return (
     <div>
@@ -200,7 +208,7 @@ export function ConsentField() {
         </span>
         <div className="min-w-0">
           <label htmlFor={f.id} className="block cursor-pointer text-[0.95rem] leading-relaxed text-navy/75">
-            {briefCopy.consent}
+            {localBriefCopy.consent}
           </label>
           {/* New tab: coming back to the form would otherwise untick the consent box */}
           <Link
@@ -209,9 +217,9 @@ export function ConsentField() {
             rel="noopener"
             className="mt-1 inline-block text-[0.9rem] font-medium text-navy underline decoration-navy/25 underline-offset-[0.2em] transition-colors hover:decoration-coral"
           >
-            {formCopy.legalLink}
+            {localFormCopy.legalLink}
             <ArrowUpRightIcon className="ml-1 inline-block size-3 align-[-0.05em] opacity-70" />
-            <span className="sr-only"> {formCopy.newTab}</span>
+            <span className="sr-only"> {localFormCopy.newTab}</span>
           </Link>
         </div>
       </div>

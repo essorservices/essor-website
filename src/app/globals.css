@@ -181,3 +181,20 @@ html.lenis, html.lenis body { height: auto; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Arabic needs room above and below joined letterforms. */
+html[lang="ar"] {
+  --font-display: var(--font-arabic), Tahoma, sans-serif;
+  --font-sans: var(--font-arabic), Tahoma, sans-serif;
+  --font-mono: var(--font-arabic), Tahoma, sans-serif;
+}
+:lang(ar):is(h1, h2, h3, .font-display) { line-height: 1.35; letter-spacing: normal; }
+:lang(ar):is(.font-mono, button, label, p, span) { letter-spacing: normal; }
+[dir="rtl"] [data-arrow] { rotate: 180deg; }
+
+/* The portfolio artwork retains each fictional client’s original typography. */
+[data-deliverable] {
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-mono: var(--font-dm-mono), monospace;
+}

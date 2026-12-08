@@ -1,11 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { basePath } from "@/i18n/routing";
 import { Suspense } from "react";
 
 function Gate({ paths, children }: { paths: readonly string[]; children: React.ReactNode }) {
   const pathname = usePathname();
-  return paths.includes(pathname) ? null : children;
+  return paths.includes(basePath(pathname)) ? null : children;
 }
 
 /**

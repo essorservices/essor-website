@@ -1,7 +1,8 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { motion } from "motion/react";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { useState } from "react";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -26,11 +27,13 @@ export function DesktopNav({
   home: boolean;
   framed: boolean;
 }) {
+  const { translate } = useLanguage();
+  const localSite = translate(site);
   const [hovered, setHovered] = useState<string | null>(null);
   const dark = tone === "dark";
 
   return (
-    <nav aria-label="Navigation principale" className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+    <nav aria-label={translate("Navigation principale")} className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
       <ul
         onPointerLeave={() => setHovered(null)}
         className={cn(
@@ -38,7 +41,7 @@ export function DesktopNav({
           framed ? "ring-transparent" : dark ? "ring-sky/15" : "ring-navy/10",
         )}
       >
-        {site.nav.map((item) => {
+        {localSite.nav.map((item) => {
           const isActive = active === item.href;
           return (
             <li key={item.href} className="relative">

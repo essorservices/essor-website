@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { Doodle } from "@/components/ui/doodle";
 import { cn } from "@/lib/cn";
 import { formCopy } from "./copy";
@@ -6,7 +7,9 @@ const FOLD = "1.4rem";
 
 /** "Et ensuite ?": a sky paper note pinned to the navy board, with the three next steps. */
 export function NextStepsNote({ className }: { className?: string }) {
-  const { title, items } = formCopy.nextSteps;
+  const { translate } = useLanguage();
+  const localFormCopy = translate(formCopy);
+  const { title, items } = localFormCopy.nextSteps;
   return (
     <aside aria-labelledby="ensuite-titre" className={cn("relative w-full max-w-[22rem]", className)}>
       <div className="relative -rotate-[2.5deg] [filter:drop-shadow(0_1px_0_rgb(7_8_42/0.35))_drop-shadow(0_18px_22px_rgb(7_8_42/0.5))]">

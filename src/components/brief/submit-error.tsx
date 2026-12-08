@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { briefCopy } from "@/content/brief";
 import { site } from "@/content/site";
 import { formCopy } from "./copy";
@@ -7,10 +8,14 @@ import { formCopy } from "./copy";
  * here after a failed send. Offers the e-mail address when the agency has one.
  */
 export function SubmitError({ message, ref }: { message: string; ref?: React.Ref<HTMLDivElement> }) {
+  const { translate } = useLanguage();
+  const localSite = translate(site);
+  const localBriefCopy = translate(briefCopy);
+  const localFormCopy = translate(formCopy);
   // Widened: the content file types it as a literal "" until the team fills it in.
-  const email: string = site.contact.email;
+  const email: string = localSite.contact.email;
   // A specific reason (too fast, too many briefs) replaces the generic text, never both.
-  const text = message || briefCopy.errorText;
+  const text = translate(message) || localBriefCopy.errorText;
   return (
     <div
       ref={ref}
@@ -25,11 +30,11 @@ export function SubmitError({ message, ref }: { message: string; ref?: React.Ref
         !
       </span>
       <div className="min-w-0 text-[0.95rem] leading-relaxed text-navy">
-        <p className="font-semibold">{briefCopy.errorTitle}</p>
+        <p className="font-semibold">{localBriefCopy.errorTitle}</p>
         <p className="mt-1 text-navy/75">{text}</p>
         {email ? (
           <p className="mt-2">
-            {formCopy.errorMail}{" "}
+            {localFormCopy.errorMail}{" "}
             <a
               href={`mailto:${email}`}
               className="font-semibold underline decoration-coral decoration-2 underline-offset-[0.2em] [overflow-wrap:anywhere]"

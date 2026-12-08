@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { ConceptTag } from "./concept-tag";
@@ -14,6 +15,8 @@ export function ConceptNote({
   cta?: { label: string; href: string };
   className?: string;
 }) {
+  const { translate } = useLanguage();
+  const localWorkCopy = translate(workCopy);
   return (
     <div className={cn("relative rotate-[-1.6deg] rounded-[1.25rem] bg-sky px-6 pb-7 pt-8 sm:px-8 sm:pb-8 sm:pt-9", className)}>
       {/* The pin */}
@@ -26,7 +29,7 @@ export function ConceptNote({
         className="absolute bottom-0 right-0 size-9 rounded-br-[1.25rem] rounded-tl-[0.9rem] bg-sky-200 [clip-path:polygon(100%_0,0_100%,100%_100%)]"
       />
       <ConceptTag className="bg-white" />
-      <p className="mt-5 max-w-[30rem] text-[1.06rem] leading-relaxed text-navy/80">{workCopy.conceptNote}</p>
+      <p className="mt-5 max-w-[30rem] text-[1.06rem] leading-relaxed text-navy/80">{localWorkCopy.conceptNote}</p>
       {cta ? (
         <ButtonLink href={cta.href} variant="dark" className="mt-7">
           {cta.label}

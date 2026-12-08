@@ -1,7 +1,8 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { motion, type HTMLMotionProps } from "motion/react";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { ButtonLink } from "@/components/ui/button";
 import { Sticker } from "@/components/ui/sticker";
 import { hero } from "@/content/home";
@@ -38,6 +39,10 @@ export function MobileMenu({
   onNavigate: () => void;
   ref?: React.Ref<HTMLDivElement>;
 }) {
+  const { translate } = useLanguage();
+  const localSite = translate(site);
+  const localHero = translate(hero);
+  const localSocialLinks = translate(socialLinks);
   const contact = contactLinks();
   const sheet: Pick<HTMLMotionProps<"div">, "initial" | "animate" | "exit" | "transition"> = reduced
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.2 } }
@@ -56,9 +61,9 @@ export function MobileMenu({
       </div>
 
       <div data-lenis-prevent className="relative flex h-full flex-col overflow-y-auto overscroll-contain px-7 pb-8 pt-28 sm:px-10">
-        <nav aria-label="Menu principal">
+        <nav aria-label={translate("Menu principal")}>
           <ul className="border-t border-sky/15">
-            {site.nav.map((item, i) => {
+            {localSite.nav.map((item, i) => {
               const isActive = active === item.href;
               return (
                 <li key={item.href} className="border-b border-sky/15">
@@ -105,7 +110,7 @@ export function MobileMenu({
           transition={{ type: "spring", stiffness: 380, damping: 18, delay: 0.55 }}
         >
           <Sticker rotate={-5} className="font-display text-[1.6rem] font-semibold tracking-[-0.02em]">
-            {hero.sticker}
+            {localHero.sticker}
           </Sticker>
         </motion.div>
 
@@ -117,12 +122,12 @@ export function MobileMenu({
           transition={{ duration: 0.8, delay: 0.5, ease: expo }}
         >
           {onContact ? null : (
-            <ButtonLink href={site.cta.href} size="lg" onClick={onNavigate} className="w-full">
-              {site.cta.label}
+            <ButtonLink href={localSite.cta.href} size="lg" onClick={onNavigate} className="w-full">
+              {localSite.cta.label}
             </ButtonLink>
           )}
 
-          {contact.length > 0 || socialLinks.length > 0 ? (
+          {contact.length > 0 || localSocialLinks.length > 0 ? (
             <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 text-[0.95rem]">
               {contact.map((c) => (
                 <div key={c.key}>
@@ -134,22 +139,22 @@ export function MobileMenu({
                       className="mt-1 inline-block break-all text-white hover:text-coral"
                     >
                       {c.value}
-                      {c.external ? <span className="sr-only"> (nouvel onglet)</span> : null}
+                      {c.external ? <span className="sr-only">{translate("(nouvel onglet)")}</span> : null}
                     </a>
                   ) : (
                     <p className="mt-1 text-white">{c.value}</p>
                   )}
                 </div>
               ))}
-              {socialLinks.length > 0 ? (
+              {localSocialLinks.length > 0 ? (
                 <div className="col-span-2">
-                  <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-sky/70">Réseaux</p>
+                  <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-sky/70">{translate("Réseaux")}</p>
                   <ul className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
-                    {socialLinks.map((s) => (
+                    {localSocialLinks.map((s) => (
                       <li key={s.label}>
                         <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-white hover:text-coral">
                           {s.label}
-                          <span className="sr-only"> (nouvel onglet)</span>
+                          <span className="sr-only">{translate("(nouvel onglet)")}</span>
                         </a>
                       </li>
                     ))}
@@ -161,7 +166,7 @@ export function MobileMenu({
 
           <p className="mt-8 flex items-center gap-2.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-sky/70">
             <span aria-hidden className="size-1.5 rounded-full bg-coral" />
-            {site.tagline}
+            {localSite.tagline}
           </p>
         </motion.div>
       </div>

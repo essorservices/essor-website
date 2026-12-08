@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { ServiceIcon } from "@/components/ui/icons";
 import type { Business } from "@/content/one-roof";
 import { services, type ServiceKey } from "@/content/services";
@@ -24,18 +25,18 @@ export function ServiceLegend({
   onPreview: (key: ServiceKey | null) => void;
   onPin: (key: ServiceKey) => void;
 }) {
+  const { translate, locale } = useLanguage();
+  const localServices = translate(services);
   return (
     <div className="mt-12 flex flex-col gap-3 border-t border-sky/15 pt-5 lg:mt-6 xl:flex-row xl:items-center xl:gap-8">
-      <p id={labelId} className="shrink-0 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-sky/70">
-        Repérer un métier
-      </p>
+      <p id={labelId} className="shrink-0 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-sky/70">{translate("Repérer un métier")}</p>
       <div
         role="group"
         aria-labelledby={labelId}
         className="-mx-2 flex flex-wrap gap-x-1 gap-y-1 sm:gap-x-3"
         onPointerLeave={() => onPreview(null)}
       >
-        {services.map((s) => {
+        {localServices.map((s) => {
           const count = business.items.filter((it) => it.service === s.key).length;
           const lit = focus === s.key;
           return (
@@ -43,7 +44,7 @@ export function ServiceLegend({
               key={s.key}
               type="button"
               aria-pressed={pinned === s.key}
-              aria-label={`${s.label}, ${count} prestation${count > 1 ? "s" : ""}`}
+              aria-label={`${s.label}, ${locale === "ar" ? translate("prestations") + ": " + count : count + " " + translate(count === 1 ? "prestation" : "prestations")}`}
               onClick={() => onPin(s.key)}
               onPointerEnter={(e) => e.pointerType === "mouse" && onPreview(s.key)}
               onFocus={() => onPreview(s.key)}

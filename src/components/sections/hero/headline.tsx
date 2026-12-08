@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { Doodle } from "@/components/ui/doodle";
 import { Sticker } from "@/components/ui/sticker";
 import { hero } from "@/content/home";
@@ -49,8 +50,10 @@ function Line({ text, from }: { text: string; from: number }) {
  * Screen readers get the sentence once; the animated version is hidden from them.
  */
 export function Headline({ id, className }: { id?: string; className?: string }) {
-  const first = hero.line1.split(" ").length;
-  const second = hero.line2.split(" ").length;
+  const { translate } = useLanguage();
+  const localHero = translate(hero);
+  const first = localHero.line1.split(" ").length;
+  const second = localHero.line2.split(" ").length;
   const objectAt = WORD_START + first * WORD_STAGGER + 0.04;
   const stickerAt = WORD_START + (first + 1 + second) * WORD_STAGGER + 0.12;
 
@@ -64,20 +67,20 @@ export function Headline({ id, className }: { id?: string; className?: string })
         className,
       )}
     >
-      <span className="sr-only">{`${hero.line1} ${hero.line2} ${hero.sticker}`}</span>
+      <span className="sr-only">{`${localHero.line1} ${localHero.line2} ${localHero.sticker}`}</span>
       <span aria-hidden className="block">
         <span className="block">
-          <Line text={hero.line1} from={0} />{" "}
+          <Line text={localHero.line1} from={0} />{" "}
           <span className="hero-pop relative -top-[0.04em] align-middle" style={delay(objectAt)}>
             <InlineObject />
           </span>
         </span>
         <span className="block">
-          <Line text={hero.line2} from={first + 1} />
+          <Line text={localHero.line2} from={first + 1} />
         </span>
         <span className="mt-[0.14em] block">
           <span className="hero-pop relative" style={delay(stickerAt)}>
-            <Sticker rotate={-2.5}>{hero.sticker}</Sticker>
+            <Sticker rotate={-2.5}>{localHero.sticker}</Sticker>
             <Doodle
               name="spark"
               strokeWidth={3}

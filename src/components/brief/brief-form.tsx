@@ -1,11 +1,12 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FormProvider, useForm, useFormContext, type DefaultValues, type FieldErrors } from "react-hook-form";
-import { submitBrief } from "@/app/contact/actions";
+import { submitBrief } from "@/app/[lang]/contact/actions";
 import { Button } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
 import { Sticker } from "@/components/ui/sticker";
@@ -47,6 +48,10 @@ type Status = "idle" | "sending" | "error" | "success";
 
 /** The four-step project brief. Validates step by step, sends through the `submitBrief` Server Action. */
 export function BriefForm() {
+  const { translate } = useLanguage();
+  const localBriefSteps = translate(briefSteps);
+  const localBriefCopy = translate(briefCopy);
+  const localFormCopy = translate(formCopy);
   const form = useForm<BriefInput, unknown, Brief>({
     resolver: zodResolver(briefSchema),
     defaultValues: initialValues,
@@ -87,7 +92,12 @@ export function BriefForm() {
         }, 300);
       },
     });
+    const saveBeforeLeaving = () => {
+      if (!sent.current) writeDraft(form.getValues());
+    };
+    window.addEventListener("pagehide", saveBeforeLeaving);
     return () => {
+      window.removeEventListener("pagehide", saveBeforeLeaving);
       clearTimeout(timer);
       unsubscribe();
     };
@@ -131,7 +141,7 @@ export function BriefForm() {
    * its step (whose title takes focus on arrival), or the field itself when it is on this step.
    */
   function focusFirstError(fields: string[]) {
-    const first = briefSteps.flatMap((_, i) => fieldsOfStep(i)).find((f) => fields.includes(f));
+    const first = localBriefSteps.flatMap((_, i) => fieldsOfStep(i)).find((f) => fields.includes(f));
     if (!first) return;
     const target = stepOfField(first);
     if (target !== step) goTo(target);
@@ -162,7 +172,7 @@ export function BriefForm() {
       setStatus("error");
     } catch {
       // Network failure, or a stale page calling an action from a previous deployment.
-      setError(briefCopy.errorText);
+      setError(localBriefCopy.errorText);
       setStatus("error");
     }
   }
@@ -210,10 +220,10 @@ export function BriefForm() {
               rotate={7}
               className="absolute -top-3 right-6 font-mono text-[0.8rem] font-medium uppercase tracking-[0.1em] sm:-top-3.5 sm:right-10"
             >
-              <span aria-hidden>{formCopy.duration}</span>
+              <span aria-hidden>{localFormCopy.duration}</span>
             </Sticker>
             <FormProvider {...form}>
-              <form method="post" noValidate onSubmit={onSubmit} aria-label={formCopy.formLabel} aria-busy={sending || undefined}>
+              <form method="post" noValidate onSubmit={onSubmit} aria-label={localFormCopy.formLabel} aria-busy={sending || undefined}>
                 <Stepper current={step} onSelect={goTo} disabled={sending} />
 
                 <div className="mt-10 sm:mt-12">
@@ -254,7 +264,7 @@ export function BriefForm() {
                       className="group/back -ml-3 inline-flex h-12 items-center gap-2 self-start rounded-full px-3 text-[0.98rem] font-semibold text-navy transition-colors hover:bg-sky-50 disabled:opacity-50 sm:self-auto"
                     >
                       <ArrowIcon className="rotate-180 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/back:-translate-x-0.5" />
-                      {briefCopy.back}
+                      {localBriefCopy.back}
                     </button>
                   ) : (
                     <span className="hidden sm:block" />
@@ -262,7 +272,7 @@ export function BriefForm() {
 
                   {step < LAST ? (
                     <Button type="submit" variant="dark" size="lg" disabled={!hydrated} className={stepButtonClasses(hydrated)}>
-                      {briefCopy.next}
+                      {localBriefCopy.next}
                     </Button>
                   ) : (
                     <Button
@@ -276,24 +286,24 @@ export function BriefForm() {
                       {sending ? (
                         <span className="inline-flex items-center gap-2.5">
                           <Spinner />
-                          {briefCopy.sending}
+                          {localBriefCopy.sending}
                         </span>
                       ) : (
-                        briefCopy.submit
+                        localBriefCopy.submit
                       )}
                     </Button>
                   )}
                 </div>
 
                 <p aria-live="polite" className="sr-only">
-                  {sending ? formCopy.sendingStatus : ""}
+                  {sending ? localFormCopy.sendingStatus : ""}
                 </p>
 
                 {hasDraft ? (
                   <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.88rem] text-navy/60">
                     <span>
                       <span aria-hidden className="mr-2 inline-block size-1.5 rounded-full bg-coral align-middle" />
-                      {formCopy.draft.restored}
+                      {localFormCopy.draft.restored}
                     </span>
                     <button
                       type="button"
@@ -301,7 +311,7 @@ export function BriefForm() {
                       disabled={sending}
                       className="font-semibold text-navy underline decoration-navy/25 underline-offset-[0.2em] transition-colors hover:decoration-coral"
                     >
-                      {formCopy.draft.clear}
+                      {localFormCopy.draft.clear}
                     </button>
                   </p>
                 ) : null}
@@ -340,12 +350,14 @@ function Spinner() {
 
 /** Invisible to people (and skipped by keyboard and screen readers); bots tend to fill it. */
 function Honeypot() {
-  "use no memo"; // see useBriefField: register() must run on every render
+  "use no memo";
+  const { translate } = useLanguage();
+  const localFormCopy = translate(formCopy); // see useBriefField: register() must run on every render
   const { register } = useFormContext<BriefInput>();
   return (
     <div aria-hidden className="pointer-events-none absolute -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0">
       <label>
-        {formCopy.honeypot}
+        {localFormCopy.honeypot}
         <input type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
       </label>
     </div>

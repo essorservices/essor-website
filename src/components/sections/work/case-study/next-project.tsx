@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { useLanguage } from "#language";
+import Link from "@/i18n/link";
 import { Deliverable } from "@/components/deliverables";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/container";
@@ -13,19 +14,21 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Navy grid sheet: the next client's name, huge, with its cover. The whole sheet is the link. */
 export function NextProject({ project, position, total }: { project: Project; position: number; total: number }) {
+  const { translate } = useLanguage();
+  const localT = translate(t);
   return (
-    <Panel tone="navy" grid aria-label={t.next}>
+    <Panel tone="navy" grid aria-label={localT.next}>
       <Link
         href={`/projets/${project.slug}`}
         prefetch
-        aria-label={`${t.next} : ${project.client}`}
+        aria-label={`${localT.next} : ${project.client}`}
         className="group/next block rounded-[var(--radius-panel)] [outline-offset:-10px]"
       >
         <Container className="grid items-center gap-y-14 py-16 sm:py-24 lg:grid-cols-12 lg:gap-x-8 lg:py-28">
           <div className="lg:col-span-8">
             <p className="flex items-center gap-2.5 font-mono text-[0.78rem] uppercase tracking-[0.14em] text-sky/75">
               <span aria-hidden className="size-2 rounded-full bg-coral" />
-              {t.next}
+              {localT.next}
               <span aria-hidden className="text-sky/40">
                 —
               </span>

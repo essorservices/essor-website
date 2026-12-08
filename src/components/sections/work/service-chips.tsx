@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { ServiceIcon } from "@/components/ui/icons";
 import { serviceByKey, type ServiceKey } from "@/content/services";
 import { cn } from "@/lib/cn";
@@ -14,6 +15,8 @@ export function ServiceChips({
   size?: "sm" | "md";
   className?: string;
 }) {
+  const { translate } = useLanguage();
+  const localServiceByKey = translate(serviceByKey);
   return (
     <ul id={id} className={cn("flex flex-wrap gap-1.5", size === "md" && "gap-2", className)}>
       {services.map((key) => (
@@ -33,7 +36,7 @@ export function ServiceChips({
           >
             <ServiceIcon service={key} className={size === "sm" ? "size-3.5" : "size-4"} />
           </span>
-          {serviceByKey[key].label}
+          {localServiceByKey[key].label}
         </li>
       ))}
     </ul>

@@ -1,17 +1,19 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { useSectionInView } from "@/components/layout/use-section-in-view";
 import { cn } from "@/lib/cn";
 
 /** Table of contents; the section being read gets the coral dot. */
 export function LegalToc({ sections }: { sections: readonly { id: string; title: string }[] }) {
+  const { translate } = useLanguage();
   const current = useSectionInView(
     sections.map((s) => s.id),
     true,
   );
 
   return (
-    <nav aria-label="Sommaire" className="lg:col-span-3">
+    <nav aria-label={translate("Sommaire")} className="lg:col-span-3">
       <ol className="space-y-1 lg:sticky lg:top-28">
         {sections.map((s, i) => {
           const active = current === s.id;

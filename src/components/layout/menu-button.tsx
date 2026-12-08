@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { cn } from "@/lib/cn";
 import type { HeaderTone } from "./use-header-scroll";
 
@@ -17,6 +18,7 @@ export function MenuButton({
   onClick: () => void;
   ref?: React.Ref<HTMLButtonElement>;
 }) {
+  const { translate } = useLanguage();
   return (
     <button
       ref={ref}
@@ -24,7 +26,7 @@ export function MenuButton({
       onClick={onClick}
       aria-expanded={open}
       aria-controls={controls}
-      aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+      aria-label={open ? translate("Fermer le menu") : translate("Ouvrir le menu")}
       className={cn(
         "relative grid size-12 place-items-center rounded-full transition-[background-color,color,transform] duration-300 ease-[var(--ease-out-expo)] active:scale-95 lg:hidden",
         "forced-colors:border forced-colors:border-[color:ButtonText]",

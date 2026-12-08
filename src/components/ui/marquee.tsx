@@ -13,7 +13,7 @@ export function Marquee({
   reverse?: boolean;
 }) {
   return (
-    <div className={cn("group/marquee flex overflow-hidden", className)}>
+    <div dir="ltr" className={cn("group/marquee flex overflow-hidden", className)}>
       {[0, 1].map((i) => (
         <div
           key={i}

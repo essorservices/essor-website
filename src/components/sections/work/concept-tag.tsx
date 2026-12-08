@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { cn } from "@/lib/cn";
 import { workCopy } from "./copy";
 
@@ -6,6 +7,8 @@ import { workCopy } from "./copy";
  * mistaken for a real client. A sky pill with a dashed ring, like a draft stamp.
  */
 export function ConceptTag({ id, className }: { id?: string; className?: string }) {
+  const { translate } = useLanguage();
+  const localWorkCopy = translate(workCopy);
   return (
     <span
       id={id}
@@ -16,7 +19,7 @@ export function ConceptTag({ id, className }: { id?: string; className?: string 
       )}
     >
       <span aria-hidden className="size-1.5 rounded-full bg-coral" />
-      {workCopy.concept}
+      {localWorkCopy.concept}
     </span>
   );
 }

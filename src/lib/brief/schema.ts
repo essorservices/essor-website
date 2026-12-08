@@ -80,6 +80,7 @@ export const briefSchema = z.object({
   phone: z
     .string()
     .transform(oneLine)
+    .transform((value) => value.replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16)))
     .pipe(z.string().trim().max(30, "Ce numéro ne semble pas valide").refine(isPhone, "Ce numéro ne semble pas valide"))
     .optional(),
   source: z.enum(sourceValues).nullish(),

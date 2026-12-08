@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { motion, useIsPresent, type Variants } from "motion/react";
 import { ServiceIcon } from "@/components/ui/icons";
 import type { ServiceKey } from "@/content/services";
@@ -45,6 +46,8 @@ export function Pill({
   desktop: boolean;
   floating: boolean;
 }) {
+  const { translate } = useLanguage();
+  const localServiceByKey = translate(serviceByKey);
   const isPresent = useIsPresent();
   const lit = focus !== null && item.service === focus;
   const dim = focus !== null && !lit;
@@ -75,7 +78,7 @@ export function Pill({
       )}
     >
       {/* Mobile timeline node */}
-      <span aria-hidden className="absolute -left-[1.85rem] top-1/2 flex -translate-y-1/2 items-center lg:hidden">
+      <span aria-hidden className="absolute -start-[1.85rem] top-1/2 flex -translate-y-1/2 items-center lg:hidden">
         <span className="size-2 rounded-full bg-coral ring-4 ring-navy" />
         <span className="h-px w-[1.35rem] bg-sky/35" />
       </span>
@@ -93,7 +96,7 @@ export function Pill({
       >
         <div
           className={cn(
-            "flex items-center gap-[0.7em] rounded-[1.9em] bg-white py-[0.45em] pl-[0.45em] pr-[1.15em] text-navy",
+            "flex items-center gap-[0.7em] rounded-[1.9em] bg-white py-[0.45em] ps-[0.45em] pe-[1.15em] text-navy",
             "shadow-[0_0.2em_0_0_var(--color-navy-950)] ring-2 ring-transparent",
             "transition-[opacity,box-shadow] duration-300 ease-[var(--ease-out-expo)]",
             "lg:rotate-[var(--tilt)]",
@@ -107,7 +110,7 @@ export function Pill({
           </span>
           <span className="flex min-w-0 flex-col gap-[0.2em] py-[0.1em]">
             <span className="font-mono text-[max(10px,0.66em)] uppercase leading-none tracking-[0.14em] text-navy/60">
-              {serviceByKey[item.service].label}
+              {localServiceByKey[item.service].label}
               <span className="sr-only"> : </span>
             </span>
             <span className="text-[1em] font-medium leading-[1.2] tracking-[-0.01em] lg:whitespace-nowrap">

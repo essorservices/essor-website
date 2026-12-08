@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Deliverable, deliverableLabels } from "@/components/deliverables";
@@ -22,6 +23,8 @@ const label =
  * and, on touch screens, highlights each card in turn once.
  */
 export function Fan({ className }: { className?: string }) {
+  const { translate } = useLanguage();
+  const localDeliverableLabels = translate(deliverableLabels);
   const ref = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   const fine = useFinePointer();
@@ -65,7 +68,7 @@ export function Fan({ className }: { className?: string }) {
     <div ref={ref} className={cn("hero-fan", className)}>
       <div
         role="img"
-        aria-label={label}
+        aria-label={translate(label)}
         className="hero-deck relative isolate h-[calc(var(--card-w)*1.02)] w-full sm:h-[calc(var(--card-w)*0.8)]"
       >
         {fanCards.map((card, i) => {
@@ -90,7 +93,7 @@ export function Fan({ className }: { className?: string }) {
               <div className="hero-rise" style={{ "--d": `${ENTRANCE_DELAY + centre * 0.1}s` } as React.CSSProperties}>
                 <div className="hero-card">
                   <Sticker tone="navy" rotate={0} className="hero-label absolute text-[0.82rem] font-semibold sm:text-[0.95rem]">
-                    {deliverableLabels[card.kind]}
+                    {localDeliverableLabels[card.kind]}
                   </Sticker>
                   <div className="hero-face size-full overflow-hidden rounded-[1.25rem] bg-white shadow-card ring-1 ring-navy/10 group-hover/slot:shadow-lift group-data-active/slot:shadow-lift">
                     <Deliverable kind={card.kind} theme={card.theme} />

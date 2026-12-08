@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { AnimatePresence, motion } from "motion/react";
 import { Mark } from "@/components/brand/logo";
 import type { Business } from "@/content/one-roof";
@@ -24,6 +25,7 @@ export function BusinessCard({
   revealed: boolean;
   reduced: boolean;
 }) {
+  const { translate } = useLanguage();
   const tilt = index % 2 === 0 ? -2.4 : 1.8;
   const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -49,7 +51,7 @@ export function BusinessCard({
             transition={{ duration: 0.55, ease }}
           >
             <div className="flex items-center justify-between px-[0.15em] font-mono text-[max(10px,0.68em)] uppercase tracking-[0.14em] text-navy/60">
-              <span>Exemple</span>
+              <span>{translate("Exemple")}</span>
               <span aria-hidden className="tabular">
                 {pad(index + 1)}/{pad(total)}
               </span>
@@ -72,8 +74,7 @@ export function BusinessCard({
                   <span aria-hidden className="tabular">
                     {pad(business.items.length)}
                   </span>
-                  <span className="sr-only">{business.items.length}</span> prestations
-                </span>
+                  <span className="sr-only">{business.items.length}</span>{" "}{translate("prestations")}</span>
                 <Mark title="" className="h-[1.35em] text-navy" />
               </div>
             </div>

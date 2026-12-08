@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { ServiceIcon } from "@/components/ui/icons";
@@ -25,24 +26,28 @@ const layoutSpring = { type: "spring", stiffness: 380, damping: 34, mass: 0.9 } 
  * and Motion animates every card to its new place when the filter changes.
  */
 export function ProjectFilter({ items }: { items: FilterItem[] }) {
+  const { translate, locale } = useLanguage();
+  const localWorkCopy = translate(workCopy);
+  const localServices = translate(services);
   const [active, setActive] = useState<FilterKey>("tous");
   const visible = active === "tous" ? items : items.filter((item) => item.services.includes(active));
 
   const filters: { key: FilterKey; label: string; count: number }[] = [
-    { key: "tous", label: workCopy.index.all, count: items.length },
-    ...services.map((s) => ({
+    { key: "tous", label: localWorkCopy.index.all, count: items.length },
+    ...localServices.map((s) => ({
       key: s.key,
       label: s.label,
       count: items.filter((item) => item.services.includes(s.key)).length,
     })),
   ];
-  const activeLabel = filters.find((f) => f.key === active)?.label ?? workCopy.index.all;
+  const countLabel = (n: number) => locale === "ar" ? `عدد المشاريع: ${n}` : locale === "en" ? `${n} ${n === 1 ? "project" : "projects"}` : workCopy.index.count(n);
+  const activeLabel = filters.find((f) => f.key === active)?.label ?? localWorkCopy.index.all;
 
   return (
     <div>
       <div className="flex flex-col gap-5 border-t border-navy/10 pt-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <p id="filtre-projets" className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-navy/60">
-          {workCopy.index.filterLabel}
+          {localWorkCopy.index.filterLabel}
         </p>
         {/* Phones: one swipeable row bleeding to the panel edge; wider screens wrap */}
         <div
@@ -86,7 +91,7 @@ export function ProjectFilter({ items }: { items: FilterItem[] }) {
                   )}
                 >
                   <span aria-hidden>{String(f.count).padStart(2, "0")}</span>
-                  <span className="sr-only">, {workCopy.index.count(f.count)}</span>
+                  <span className="sr-only">, {countLabel(f.count)}</span>
                 </span>
               </button>
             );
@@ -96,7 +101,7 @@ export function ProjectFilter({ items }: { items: FilterItem[] }) {
 
       {/* Names the filter too: several filters give the same count, which alone would not be re-announced */}
       <p aria-live="polite" className="sr-only">
-        {`${activeLabel}\u00A0: ${workCopy.index.count(visible.length)}`}
+        {`${activeLabel}\u00A0: ${countLabel(visible.length)}`}
       </p>
 
       <ul

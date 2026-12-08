@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { Deliverable, deliverableLabels } from "@/components/deliverables";
 import { ButtonLink } from "@/components/ui/button";
 import { CheckIcon, ServiceIcon } from "@/components/ui/icons";
@@ -48,7 +49,9 @@ function Challenge({ text }: { text: string }) {
 }
 
 function ApproachStep({ step, number }: { step: Project["approach"][number]; number: number }) {
-  const service = serviceByKey[step.service];
+  const { translate } = useLanguage();
+  const localServiceByKey = translate(serviceByKey);
+  const service = localServiceByKey[step.service];
   return (
     <article className="flex flex-col">
       <div className="flex items-center gap-4">
@@ -57,7 +60,7 @@ function ApproachStep({ step, number }: { step: Project["approach"][number]; num
         </span>
         <span aria-hidden className="h-px flex-1 bg-navy/10" />
         <span className="tabular font-mono text-[0.78rem] tracking-[0.14em] text-navy/60">
-          <span className="sr-only">Étape </span>
+          <span className="sr-only">{translate("Étape")}</span>
           {String(number).padStart(2, "0")}
         </span>
       </div>
@@ -70,6 +73,8 @@ function ApproachStep({ step, number }: { step: Project["approach"][number]; num
 
 /** A deliverable pinned on a sky board between the steps. */
 function ApproachFigure({ kind, theme, client, tilt }: { kind: DeliverableKind; theme: ClientTheme; client: string; tilt: number }) {
+  const { translate } = useLanguage();
+  const localDeliverableLabels = translate(deliverableLabels);
   return (
     <figure className="rounded-[1.75rem] bg-sky-50 px-[11%] pb-14 pt-[11%] ring-1 ring-inset ring-navy/[0.06]">
       <div
@@ -79,7 +84,7 @@ function ApproachFigure({ kind, theme, client, tilt }: { kind: DeliverableKind; 
         <Deliverable kind={kind} theme={theme} />
       </div>
       <figcaption className="mt-9 flex items-center justify-between gap-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-navy/60">
-        <span>{deliverableLabels[kind]}</span>
+        <span>{localDeliverableLabels[kind]}</span>
         <span>{client}</span>
       </figcaption>
     </figure>
@@ -113,6 +118,8 @@ function Approach({ project, extra }: { project: Project; extra: DeliverableKind
 }
 
 function Deliverables({ items }: { items: string[] }) {
+  const { translate } = useLanguage();
+  const localT = translate(t);
   return (
     <div>
       <ul className="flex flex-wrap gap-2.5">
@@ -128,8 +135,8 @@ function Deliverables({ items }: { items: string[] }) {
         ))}
       </ul>
       <Reveal className="mt-14 sm:mt-16" delay={0.15}>
-        <ButtonLink href={t.ctaHref} size="lg">
-          {t.cta}
+        <ButtonLink href={localT.ctaHref} size="lg">
+          {localT.cta}
         </ButtonLink>
       </Reveal>
     </div>
@@ -138,16 +145,18 @@ function Deliverables({ items }: { items: string[] }) {
 
 /** Le défi, Ce qu'on a fait, Livrables: one white sheet with a label rail. */
 export function CaseStory({ project, extra }: { project: Project; extra: DeliverableKind[] }) {
+  const { translate } = useLanguage();
+  const localT = translate(t);
   return (
     <Panel tone="white">
       <Container className="flex flex-col gap-20 py-20 sm:gap-24 sm:py-28 lg:gap-32 lg:py-36">
-        <Row label={t.challenge} index="01" id="cas-defi">
+        <Row label={localT.challenge} index="01" id="cas-defi">
           <Challenge text={project.challenge} />
         </Row>
-        <Row label={t.approach} index="02" id="cas-approche">
+        <Row label={localT.approach} index="02" id="cas-approche">
           <Approach project={project} extra={extra} />
         </Row>
-        <Row label={t.deliverables} index="03" id="cas-livrables">
+        <Row label={localT.deliverables} index="03" id="cas-livrables">
           <Deliverables items={project.deliverables} />
         </Row>
       </Container>

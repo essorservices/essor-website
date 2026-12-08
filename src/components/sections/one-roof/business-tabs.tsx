@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { motion } from "motion/react";
 import { useRef } from "react";
 import type { Business } from "@/content/one-roof";
@@ -34,14 +35,15 @@ export function BusinessTabs({
   autoplay: TabsAutoplay | null;
   className?: string;
 }) {
+  const { translate, locale } = useLanguage();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function onKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
     const n = businesses.length;
     const next =
-      e.key === "ArrowRight"
+      e.key === (locale === "ar" ? "ArrowLeft" : "ArrowRight")
         ? (active + 1) % n
-        : e.key === "ArrowLeft"
+        : e.key === (locale === "ar" ? "ArrowRight" : "ArrowLeft")
           ? (active - 1 + n) % n
           : e.key === "Home"
             ? 0
@@ -57,7 +59,7 @@ export function BusinessTabs({
   return (
     <div
       role="tablist"
-      aria-label="Type de business"
+      aria-label={translate("Type de business")}
       onKeyDown={onKeyDown}
       className={cn("grid grid-cols-2 gap-2 sm:flex sm:flex-wrap", className)}
     >

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -51,6 +52,8 @@ export function ShowcaseStage({
   /** The client background is dark: card edges get a light hairline */
   dark: boolean;
 }) {
+  const { translate } = useLanguage();
+  const localDeliverableLabels = translate(deliverableLabels);
   const ref = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   const set = poses[kinds.length >= 3 ? 3 : 2];
@@ -111,7 +114,7 @@ export function ShowcaseStage({
                 )}
               >
                 <span aria-hidden className="size-1.5 rounded-full bg-coral" />
-                {deliverableLabels[kind]}
+                {localDeliverableLabels[kind]}
               </figcaption>
             </motion.div>
           </figure>
@@ -125,7 +128,7 @@ export function ShowcaseStage({
           className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3.5 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-navy shadow-sticker"
         >
           <span className="size-1.5 rounded-full bg-coral" />
-          {deliverableLabels[kind]}
+          {localDeliverableLabels[kind]}
         </li>
       ))}
     </ul>

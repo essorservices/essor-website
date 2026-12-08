@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { buttonClasses } from "@/components/ui/button";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import { Sticker } from "@/components/ui/sticker";
@@ -12,7 +13,9 @@ import { formCopy } from "./copy";
  * Words wrap independently, so the title never overflows its narrow column.
  */
 function Title() {
-  const { title, highlight } = briefPage;
+  const { translate } = useLanguage();
+  const localBriefPage = translate(briefPage);
+  const { title, highlight } = localBriefPage;
   const at = title.indexOf(highlight);
   if (at < 0) return <>{title}</>;
   const words = highlight.split(" ");
@@ -34,13 +37,16 @@ function Title() {
 }
 
 function DirectContact() {
+  const { translate } = useLanguage();
+  const localSite = translate(site);
+  const localFormCopy = translate(formCopy);
   // Widened: the content file types these as literal "" until the team fills them in.
-  const { email, whatsapp }: { email: string; whatsapp: string } = site.contact;
+  const { email, whatsapp }: { email: string; whatsapp: string } = localSite.contact;
   if (!email && !whatsapp) return null;
   const pill = buttonClasses({ variant: "outline-light", size: "sm", arrow: false, className: "gap-2 px-4" });
   return (
     <div className="mt-10 border-t border-sky/15 pt-6">
-      <p className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-sky/70">{formCopy.direct}</p>
+      <p className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-sky/70">{localFormCopy.direct}</p>
       <ul className="mt-4 flex flex-wrap gap-2">
         {email ? (
           <li>
@@ -51,10 +57,8 @@ function DirectContact() {
         ) : null}
         {whatsapp ? (
           <li>
-            <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className={pill}>
-              WhatsApp
-              <ArrowUpRightIcon className="size-3.5 opacity-70" />
-              <span className="sr-only"> (nouvel onglet)</span>
+            <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className={pill}>{translate("WhatsApp")}<ArrowUpRightIcon className="size-3.5 opacity-70" />
+              <span className="sr-only">{translate("(nouvel onglet)")}</span>
             </a>
           </li>
         ) : null}
@@ -64,6 +68,8 @@ function DirectContact() {
 }
 
 export function BriefIntro({ className }: { className?: string }) {
+  const { translate } = useLanguage();
+  const localBriefPage = translate(briefPage);
   return (
     <div className={cn("relative", className)}>
       <div className="animate-rise [--rise-y:22px]">
@@ -75,10 +81,10 @@ export function BriefIntro({ className }: { className?: string }) {
         </h1>
       </div>
       <div className="animate-rise [--rise-y:16px] [animation-delay:120ms]">
-        <p className="mt-7 max-w-[30rem] text-lg leading-relaxed text-sky/75 sm:text-xl">{briefPage.intro}</p>
+        <p className="mt-7 max-w-[30rem] text-lg leading-relaxed text-sky/75 sm:text-xl">{localBriefPage.intro}</p>
         <p className="mt-6 flex items-center gap-2.5 text-[0.98rem] font-medium text-white">
           <span aria-hidden className="size-2 shrink-0 rounded-full bg-coral" />
-          {briefPage.promise}
+          {localBriefPage.promise}
         </p>
       </div>
       <DirectContact />

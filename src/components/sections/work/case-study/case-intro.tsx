@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { useLanguage } from "#language";
+import Link from "@/i18n/link";
 import { ArrowIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/container";
 import { Panel } from "@/components/ui/panel";
@@ -18,6 +19,8 @@ const delay = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
  * Above the fold, so entrances are CSS (work.css) and play before hydration.
  */
 export function CaseIntro({ project }: { project: Project }) {
+  const { translate } = useLanguage();
+  const localT = translate(t);
   return (
     <Panel tone="white" aria-label={project.client}>
       <Container className="pb-14 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
@@ -31,7 +34,7 @@ export function CaseIntro({ project }: { project: Project }) {
           >
             <ArrowIcon className="rotate-180 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/back:-translate-x-0.5" />
           </span>
-          {t.back}
+          {localT.back}
         </Link>
 
         <div className="work-in mt-14 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-20">
@@ -52,13 +55,13 @@ export function CaseIntro({ project }: { project: Project }) {
         {/* Spec strip, on the same 12-column grid: Services lines up with the summary above */}
         <div className="work-in mt-14 border-t border-navy/10 pt-8 sm:mt-20 sm:pt-10" style={delay(0.5)}>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-12 md:gap-x-8">
-            <Meta term={t.sector} className="md:col-span-4">
+            <Meta term={localT.sector} className="md:col-span-4">
               {project.sector}
             </Meta>
-            <Meta term={t.year} className="md:col-span-4">
+            <Meta term={localT.year} className="md:col-span-4">
               <span className="tabular">{project.year}</span>
             </Meta>
-            <Meta term={t.services} className="col-span-2 md:col-span-4" mono={false}>
+            <Meta term={localT.services} className="col-span-2 md:col-span-4" mono={false}>
               <ServiceChips services={project.services} className="mt-0.5" />
             </Meta>
           </dl>

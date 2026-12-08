@@ -34,6 +34,8 @@ export function DeliverableFrame({
     <div
       ref={ref}
       aria-hidden
+      lang="fr"
+      dir="ltr"
       data-deliverable={kind}
       data-play={play ? "" : undefined}
       className={cn(

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { useInView, useMotionValue, useSpring } from "motion/react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { services, type ServiceKey } from "@/content/services";
@@ -60,9 +61,11 @@ function measureClearBand(row: HTMLElement, left: number) {
  * On desktop with a mouse, a mockup card pops out beside the hovered row.
  */
 export function ServiceList({ className }: { className?: string }) {
+  const { translate } = useLanguage();
+  const localServices = translate(services);
   const listRef = useRef<HTMLUListElement>(null);
   const hoverRow = useRef<{ el: HTMLElement; top: number; bottom: number } | null>(null);
-  const [open, setOpen] = useState<ServiceKey | null>(services[0].key);
+  const [open, setOpen] = useState<ServiceKey | null>(localServices[0].key);
   const [hovered, setHovered] = useState<ServiceKey | null>(null);
   // After a click the card steps aside so it does not cover the text that just opened
   const [dismissed, setDismissed] = useState<ServiceKey | null>(null);
@@ -157,7 +160,7 @@ export function ServiceList({ className }: { className?: string }) {
           "xl:[--disc:2.75rem] xl:[--num:6.5rem] xl:[--row-t:var(--text-title)] xl:[--tog:3.5rem]",
         )}
       >
-        {services.map((s, i) => (
+        {localServices.map((s, i) => (
           <ServiceRow
             key={s.key}
             service={s}

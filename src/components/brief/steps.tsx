@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { useEffect, useRef } from "react";
 import { briefSteps, budgetOptions, sectorOptions, sourceOptions, timelineOptions } from "@/content/brief";
 import { ChoiceGroup, ConsentField, NeedTiles } from "./choices";
@@ -24,6 +25,8 @@ function keepHyphenated(text: string) {
  * load), so keyboard and screen-reader users start reading at the right place.
  */
 function StepHeading({ index, focusOnMount, onFocused }: { index: number; focusOnMount: boolean; onFocused: (el: HTMLElement) => void }) {
+  const { translate } = useLanguage();
+  const localBriefSteps = translate(briefSteps);
   const ref = useRef<HTMLHeadingElement>(null);
   // Only on arrival: later re-renders of the same step must not steal focus again.
   const focused = useRef(false);
@@ -37,15 +40,15 @@ function StepHeading({ index, focusOnMount, onFocused }: { index: number; focusO
   return (
     <div>
       <p className="tabular font-mono text-[0.75rem] uppercase tracking-[0.14em] text-navy/60">
-        {formCopy.stepOf(index + 1, total)}
+        {translate("Étape")} {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
       </p>
       <h2
         ref={ref}
-        id={`brief-step-${briefSteps[index].key}`}
+        id={`brief-step-${localBriefSteps[index].key}`}
         tabIndex={-1}
         className="mt-3 text-[clamp(1.85rem,3.2vw,2.6rem)] leading-[1.02] text-navy focus:outline-none"
       >
-        {keepHyphenated(briefSteps[index].title)}
+        {keepHyphenated(localBriefSteps[index].title)}
       </h2>
     </div>
   );
@@ -54,7 +57,10 @@ function StepHeading({ index, focusOnMount, onFocused }: { index: number; focusO
 type StepProps = { focusOnMount: boolean; onFocused: (el: HTMLElement) => void };
 
 function StepVous(props: StepProps) {
-  const f = formCopy.fields;
+  const { translate } = useLanguage();
+  const localFormCopy = translate(formCopy);
+  const localSectorOptions = translate(sectorOptions);
+  const f = localFormCopy.fields;
   return (
     <div className="space-y-8">
       <StepHeading index={0} {...props} />
@@ -62,7 +68,7 @@ function StepVous(props: StepProps) {
         <TextField name="name" label={f.name.label} autoComplete="name" />
         <TextField name="company" label={f.company.label} autoComplete="organization" />
       </div>
-      <ChoiceGroup name="sector" legend={f.sector.label} options={sectorOptions} />
+      <ChoiceGroup name="sector" legend={f.sector.label} options={localSectorOptions} />
       <TextField name="city" label={f.city.label} autoComplete="address-level2" optional className="sm:max-w-[calc(50%-0.5rem)]" />
     </div>
   );
@@ -78,18 +84,25 @@ function StepBesoins(props: StepProps) {
 }
 
 function StepCadre(props: StepProps) {
-  const f = formCopy.fields;
+  const { translate } = useLanguage();
+  const localFormCopy = translate(formCopy);
+  const localBudgetOptions = translate(budgetOptions);
+  const localTimelineOptions = translate(timelineOptions);
+  const f = localFormCopy.fields;
   return (
     <div className="space-y-8">
       <StepHeading index={2} {...props} />
-      <ChoiceGroup name="budget" legend={f.budget.label} options={budgetOptions} hint={f.budget.hint} />
-      <ChoiceGroup name="timeline" legend={f.timeline.label} options={timelineOptions} />
+      <ChoiceGroup name="budget" legend={f.budget.label} options={localBudgetOptions} hint={f.budget.hint} />
+      <ChoiceGroup name="timeline" legend={f.timeline.label} options={localTimelineOptions} />
     </div>
   );
 }
 
 function StepProjet(props: StepProps) {
-  const f = formCopy.fields;
+  const { translate } = useLanguage();
+  const localFormCopy = translate(formCopy);
+  const localSourceOptions = translate(sourceOptions);
+  const f = localFormCopy.fields;
   return (
     <div className="space-y-8">
       <StepHeading index={3} {...props} />
@@ -115,7 +128,7 @@ function StepProjet(props: StepProps) {
           enterKeyHint="send"
         />
       </div>
-      <ChoiceGroup name="source" legend={f.source.label} options={sourceOptions} optional />
+      <ChoiceGroup name="source" legend={f.source.label} options={localSourceOptions} optional />
       <ConsentField />
     </div>
   );

@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Panel } from "@/components/ui/panel";
@@ -11,17 +12,20 @@ import { StickerTitle } from "./sticker-title";
  * while the list scrolls on the right; each row opens to its description and scope.
  */
 export function Services() {
+  const { translate } = useLanguage();
+  const localServicesIntro = translate(servicesIntro);
+  const localFinalCta = translate(finalCta);
   return (
     <Panel id="services" tone="white" aria-labelledby="services-titre">
       <Container className="py-20 sm:py-28 lg:py-36">
         <div className="grid gap-y-14 sm:gap-y-16 lg:grid-cols-12 lg:gap-x-8">
           <Reveal className="lg:sticky lg:top-[7.5rem] lg:col-span-5 lg:-mt-2 lg:self-start xl:col-span-4">
             <h2 id="services-titre" className="text-display lg:text-[clamp(3rem,5.1vw,4.6rem)]">
-              <StickerTitle text={servicesIntro.title} highlight={servicesIntro.highlight} />
+              <StickerTitle text={localServicesIntro.title} highlight={localServicesIntro.highlight} />
             </h2>
-            <p className="mt-7 max-w-[34rem] text-lg text-navy/70 sm:text-xl">{servicesIntro.intro}</p>
-            <ButtonLink href={finalCta.primary.href} variant="outline" size="sm" className="mt-9">
-              {finalCta.primary.label}
+            <p className="mt-7 max-w-[34rem] text-lg text-navy/70 sm:text-xl">{localServicesIntro.intro}</p>
+            <ButtonLink href={localFinalCta.primary.href} variant="outline" size="sm" className="mt-9">
+              {localFinalCta.primary.label}
             </ButtonLink>
           </Reveal>
 

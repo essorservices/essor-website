@@ -20,7 +20,7 @@ export function unlockPage(lenis: Lenis | undefined) {
   lenis?.start();
 }
 
-const focusable = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Keeps Tab / Shift+Tab cycling inside the given containers (in DOM order). */
 export function trapTab(event: KeyboardEvent, containers: (HTMLElement | null)[]) {

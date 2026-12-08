@@ -1,8 +1,11 @@
 "use client";
 
+import { useLanguage } from "#language";
+import { LanguageSwitcher } from "@/i18n/switcher";
+import { basePath } from "@/i18n/routing";
 import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/logo";
@@ -36,7 +39,9 @@ function HeaderWithPathname() {
 }
 
 function HeaderBar({ pathname }: { pathname: string | null }) {
-  const path = pathname ?? "";
+  const { translate } = useLanguage();
+  const localSite = translate(site);
+  const path = pathname ? basePath(pathname) : "";
   const frameRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -44,7 +49,7 @@ function HeaderBar({ pathname }: { pathname: string | null }) {
 
   const home = path === "/";
   // /contact is the only route whose first panel is navy.
-  const onContact = path === site.cta.href;
+  const onContact = path === localSite.cta.href;
   const { scrolled, hidden, tone } = useHeaderScroll(frameRef, barRef, path, onContact ? "dark" : "light");
   const section = useSectionInView(homeSectionIds, home);
   const active = activeHref(path, section);
@@ -115,7 +120,7 @@ function HeaderBar({ pathname }: { pathname: string | null }) {
 
             <Link
               href="/"
-              aria-label="essor, accueil"
+              aria-label={translate("essor, accueil")}
               onClick={open ? closeForNavigation : undefined}
               className={cn("relative rounded-md transition-colors duration-500", dark ? "text-white" : "text-navy")}
             >
@@ -125,14 +130,17 @@ function HeaderBar({ pathname }: { pathname: string | null }) {
             <DesktopNav tone={barTone} active={active} home={home} framed={framed} />
 
             <div className="relative flex items-center">
+              <div className={open ? "block" : "hidden lg:block"}>
+                <LanguageSwitcher dark={dark} />
+              </div>
               {onContact ? null : (
                 <ButtonLink
-                  href={site.cta.href}
+                  href={localSite.cta.href}
                   size="sm"
                   variant={dark ? "light" : "dark"}
                   className="hidden lg:inline-flex"
                 >
-                  {site.cta.label}
+                  {localSite.cta.label}
                 </ButtonLink>
               )}
               <MenuButton

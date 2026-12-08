@@ -66,11 +66,11 @@ export function Stage({
         <div className="relative mt-9 md:mt-0 lg:static">
           {/* Timeline (< lg): one dashed line down the list. On mobile it starts under the card;
               on tablets the card sits on the left and joins it with a horizontal branch. */}
-          <span aria-hidden className="absolute -top-12 bottom-7 left-[19px] w-0.5 overflow-hidden md:top-7 lg:hidden">
+          <span aria-hidden className="absolute -top-12 bottom-7 start-[19px] w-0.5 overflow-hidden md:top-7 lg:hidden">
             <span className="or-spine absolute inset-x-0 -top-3 bottom-0" />
           </span>
-          <span aria-hidden className="or-branch absolute -left-12 top-1/2 hidden h-0.5 w-[calc(3rem+20px)] -translate-y-1/2 md:block lg:hidden" />
-          <ul className="flex flex-col gap-3 pl-12 lg:block lg:p-0">
+          <span aria-hidden className="or-branch absolute -start-12 top-1/2 hidden h-0.5 w-[calc(3rem+20px)] -translate-y-1/2 md:block lg:hidden" />
+          <ul className="flex flex-col gap-3 ps-12 lg:block lg:p-0">
             <AnimatePresence mode="popLayout" initial={false}>
               {business.items.map((item, i) => (
                 <Pill

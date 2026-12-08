@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { ButtonLink } from "@/components/ui/button";
@@ -107,6 +108,8 @@ function Takeoff() {
 }
 
 export function BriefSuccess({ firstName, onShown }: { firstName: string; onShown?: () => void }) {
+  const { translate } = useLanguage();
+  const localBriefCopy = translate(briefCopy);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const shown = useRef(false);
   useEffect(() => {
@@ -116,7 +119,7 @@ export function BriefSuccess({ firstName, onShown }: { firstName: string; onShow
     onShown?.();
   }, [onShown]);
 
-  const text = firstName ? briefCopy.successText.replace("{name}", firstName) : briefCopy.successText.replace(" {name}", "");
+  const text = firstName ? localBriefCopy.successText.replace("{name}", () => firstName) : localBriefCopy.successText.replace(/[,،]?\s*\{name\}/, "");
 
   return (
     <div className="flex flex-col py-2 sm:py-4">
@@ -126,7 +129,7 @@ export function BriefSuccess({ firstName, onShown }: { firstName: string; onShow
         tabIndex={-1}
         className="mt-6 text-[clamp(2.4rem,5vw,4rem)] leading-[0.95] text-navy focus:outline-none sm:mt-8"
       >
-        {briefCopy.successTitle}
+        {localBriefCopy.successTitle}
       </h2>
       <motion.p
         initial={{ opacity: 0, y: 12 }}
@@ -143,7 +146,7 @@ export function BriefSuccess({ firstName, onShown }: { firstName: string; onShow
         className="mt-9"
       >
         <ButtonLink href="/" variant="dark" size="lg">
-          {briefCopy.successCta}
+          {localBriefCopy.successCta}
         </ButtonLink>
       </motion.div>
     </div>

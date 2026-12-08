@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { motion, type Variants } from "motion/react";
 import { Deliverable } from "@/components/deliverables";
 import { PlusIcon, ServiceIcon } from "@/components/ui/icons";
@@ -60,8 +61,10 @@ export function ServiceRow({
   onPointerEnter: (e: React.PointerEvent<HTMLButtonElement>) => void;
   onPointerLeave: () => void;
 }) {
+  const { translate } = useLanguage();
+  const localServicePreviews = translate(servicePreviews);
   const id = `service-${service.key}`;
-  const preview = servicePreviews[service.key];
+  const preview = localServicePreviews[service.key];
 
   return (
     <motion.li
@@ -93,7 +96,7 @@ export function ServiceRow({
           onPointerEnter={onPointerEnter}
           onPointerLeave={onPointerLeave}
           className={cn(
-            "group/head relative -mx-3 grid w-[calc(100%_+_1.5rem)] gap-x-4 rounded-[1.25rem] px-3 py-6 text-left sm:py-7 lg:-mx-5 lg:w-[calc(100%_+_2.5rem)] lg:gap-x-5 lg:px-5 lg:pt-9",
+            "group/head relative -mx-3 grid w-[calc(100%_+_1.5rem)] gap-x-4 rounded-[1.25rem] px-3 py-6 text-start sm:py-7 lg:-mx-5 lg:w-[calc(100%_+_2.5rem)] lg:gap-x-5 lg:px-5 lg:pt-9",
             // Tighter bottom edge once open, so the details read as part of the row
             "transition-[padding] duration-700 ease-[var(--ease-out-expo)]",
             open ? "lg:pb-5" : "lg:pb-9",
@@ -188,9 +191,7 @@ export function ServiceRow({
             <motion.p
               variants={rise}
               className="mt-8 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-navy/60"
-            >
-              Ce qu’on prend en charge
-            </motion.p>
+            >{translate("Ce qu’on prend en charge")}</motion.p>
             <ul className="mt-3.5 flex flex-wrap gap-2">
               {service.deliverables.map((d) => (
                 <motion.li key={d} variants={rise} className="rounded-full bg-sky px-3.5 py-1.5 text-sm text-navy">
@@ -205,10 +206,10 @@ export function ServiceRow({
               <Deliverable kind={preview.kind} theme={preview.theme} animate={open} />
             </div>
             <figcaption className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-navy/60">
-              <span className="sr-only">Aperçu : {preview.label},</span>
+              <span className="sr-only">{translate("Aperçu :")}{preview.label},</span>
               <span className="whitespace-nowrap">{preview.client}</span>
               {preview.concept ? (
-                <span className="rounded-full px-2 py-0.5 text-navy ring-1 ring-inset ring-navy/20">Projet concept</span>
+                <span className="rounded-full px-2 py-0.5 text-navy ring-1 ring-inset ring-navy/20">{translate("Projet concept")}</span>
               ) : null}
             </figcaption>
           </motion.figure>

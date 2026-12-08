@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import NotFound from "@/app/not-found";
+import NotFound from "@/app/[lang]/not-found";
 import { CaseStudy } from "@/components/sections/work/case-study/case-study";
 import { projectBySlug, projects } from "@/content/projects";
-import { site } from "@/content/site";
+import { pageMetadata } from "@/i18n/metadata";
+import { getLanguage } from "@/i18n/server";
 
 // Allowed to block on params (read outside Suspense below), which also opts it out of static-shell validation.
 export const instant = false;
@@ -12,30 +13,16 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/projets/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/projets/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = projectBySlug(slug);
   if (!project) notFound();
 
-  // Concept projects say so in every snippet, so they never read as real client work
-  const name = project.concept ? `${project.client} (projet concept)` : project.client;
-  const summary = project.summary.charAt(0).toLowerCase() + project.summary.slice(1);
-  const description = project.concept ? `Projet concept : ${summary}` : project.summary;
-  const title = `${name} | ${site.name}`;
-  return {
-    title: name,
-    description,
-    alternates: { canonical: `/projets/${project.slug}` },
-    openGraph: {
-      type: "article",
-      locale: site.locale,
-      siteName: site.name,
-      url: `/projets/${project.slug}`,
-      title,
-      description,
-    },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  const { translate } = await getLanguage();
+  const concept = translate("Projet concept");
+  const name = project.concept ? `${project.client} (${concept})` : project.client;
+  const summary = translate(project.summary);
+  return pageMetadata("/projets/" + slug, name, project.concept ? `${concept} · ${summary}` : summary, true);
 }
 
 /**
@@ -45,10 +32,11 @@ export async function generateMetadata({ params }: PageProps<"/projets/[slug]">)
  * As a fallback the 404 view is rendered instead of throwing, because a notFound() thrown here
  * escapes the server render and ships an empty error shell (blank page until JS runs).
  */
-export default async function ProjectPage({ params }: PageProps<"/projets/[slug]">) {
+export default async function ProjectPage({ params }: PageProps<"/[lang]/projets/[slug]">) {
   const { slug } = await params;
   const project = projectBySlug(slug);
   if (!project) return <NotFound />;
 
-  return <CaseStudy project={project} />;
+  const { translate } = await getLanguage();
+  return <CaseStudy project={translate(project)} />;
 }

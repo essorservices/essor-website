@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { Marquee } from "@/components/ui/marquee";
 import { marquee } from "@/content/home";
 import { cn } from "@/lib/cn";
@@ -13,9 +14,11 @@ function Star() {
 }
 
 function Items() {
+  const { translate } = useLanguage();
+  const localMarquee = translate(marquee);
   return (
-    <ul aria-label="Nos métiers" className="flex shrink-0 items-center">
-      {marquee.map((item) => (
+    <ul aria-label={translate("Nos métiers")} className="flex shrink-0 items-center">
+      {localMarquee.map((item) => (
         <li key={item} className="flex items-center whitespace-nowrap">
           {item}
           <Star />

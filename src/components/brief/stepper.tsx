@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { motion } from "motion/react";
 import { CheckIcon } from "@/components/ui/icons";
 import { briefSteps } from "@/content/brief";
@@ -14,10 +15,13 @@ const ease = [0.16, 1, 0.3, 1] as const;
  * the visitor can go back to any of them; upcoming steps are plain text.
  */
 export function Stepper({ current, onSelect, disabled }: { current: number; onSelect: (index: number) => void; disabled?: boolean }) {
+  const { translate } = useLanguage();
+  const localFormCopy = translate(formCopy);
+  const localBriefSteps = translate(briefSteps);
   return (
-    <nav aria-label={formCopy.stepsLabel}>
+    <nav aria-label={localFormCopy.stepsLabel}>
       <ol className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
-        {briefSteps.map((step, i) => {
+        {localBriefSteps.map((step, i) => {
           const done = i < current;
           const active = i === current;
           const number = String(i + 1).padStart(2, "0");
@@ -45,14 +49,14 @@ export function Stepper({ current, onSelect, disabled }: { current: number; onSe
               </span>
               <span aria-hidden className="relative mt-3 block h-[5px] overflow-hidden rounded-full bg-sky">
                 <motion.span
-                  className="absolute inset-0 origin-left rounded-full bg-coral"
+                  className="absolute inset-0 origin-left rtl:origin-right rounded-full bg-coral"
                   initial={false}
                   animate={{ scaleX: done || active ? 1 : 0 }}
                   transition={{ duration: 0.7, ease, delay: active ? 0.15 : 0 }}
                 />
               </span>
               <span className="sr-only">
-                {`Étape ${i + 1}\u00A0: ${step.label}${done ? ` (${formCopy.stepDone})` : active ? ` (${formCopy.stepCurrent})` : ""}`}
+                {`${translate("Étape")} ${i + 1}\u00A0: ${step.label}${done ? ` (${localFormCopy.stepDone})` : active ? ` (${localFormCopy.stepCurrent})` : ""}`}
               </span>
             </>
           );
@@ -63,7 +67,7 @@ export function Stepper({ current, onSelect, disabled }: { current: number; onSe
                   type="button"
                   onClick={() => onSelect(i)}
                   disabled={disabled}
-                  className="group/step -mx-1.5 -my-2.5 block w-[calc(100%+0.75rem)] rounded-lg px-1.5 py-2.5 text-left"
+                  className="group/step -mx-1.5 -my-2.5 block w-[calc(100%+0.75rem)] rounded-lg px-1.5 py-2.5 text-start"
                 >
                   {content}
                 </button>

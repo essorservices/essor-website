@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { cn } from "@/lib/cn";
 import { ArrowIcon } from "./icons";
 
@@ -15,9 +15,9 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-10 gap-2 pl-4 pr-1.5 text-[0.9rem] [&_[data-arrow]]:size-7",
-  md: "h-12 gap-3 pl-5 pr-1.5 text-[0.98rem] [&_[data-arrow]]:size-9",
-  lg: "h-14 gap-3.5 pl-6 pr-2 text-[1.05rem] [&_[data-arrow]]:size-10",
+  sm: "h-10 gap-2 ps-4 pe-1.5 text-[0.9rem] [&_[data-arrow]]:size-7",
+  md: "h-12 gap-3 ps-5 pe-1.5 text-[0.98rem] [&_[data-arrow]]:size-9",
+  lg: "h-14 gap-3.5 ps-6 pe-2 text-[1.05rem] [&_[data-arrow]]:size-10",
 };
 
 export function buttonClasses({

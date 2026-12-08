@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import "./one-roof.css";
 import { useInView } from "motion/react";
 import { useId, useRef, useState } from "react";
@@ -21,9 +22,11 @@ const businesses = oneRoof.businesses;
  * keyboard focus, stops for good once a tab is chosen, and is off under reduced motion.
  */
 export function OneRoofExplorer({ intro, className }: { intro: string; className?: string }) {
+  const { translate } = useLanguage();
+  const localBusinesses = translate(businesses);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const panelId = `${uid}-panel`;
-  const tabId = (i: number) => `${uid}-tab-${businesses[i].key}`;
+  const tabId = (i: number) => `${uid}-tab-${localBusinesses[i].key}`;
 
   const root = useRef<HTMLDivElement>(null);
   const onScreen = useInView(root, { amount: 0.3 });
@@ -43,10 +46,10 @@ export function OneRoofExplorer({ intro, className }: { intro: string; className
   const autoplayOn = !stopped && !reduced;
   const running = autoplayOn && revealed && onScreen && !hovered && !focused;
   const focus = preview ?? pinned;
-  const business = businesses[active];
+  const business = localBusinesses[active];
 
   function next() {
-    setActive((a) => (a + 1) % businesses.length);
+    setActive((a) => (a + 1) % localBusinesses.length);
   }
 
   function select(i: number) {
@@ -78,7 +81,7 @@ export function OneRoofExplorer({ intro, className }: { intro: string; className
           <Note className="order-1 flex-1 pl-1 sm:mb-1 sm:basis-full" />
           <div {...hoverZone} className="order-3 w-full sm:order-2 sm:w-auto">
             <BusinessTabs
-              businesses={businesses}
+              businesses={localBusinesses}
               active={active}
               onSelect={select}
               tabId={tabId}
@@ -104,7 +107,7 @@ export function OneRoofExplorer({ intro, className }: { intro: string; className
           uid={uid}
           business={business}
           index={active}
-          total={businesses.length}
+          total={localBusinesses.length}
           focus={focus}
           revealed={revealed}
           playing={visible}
@@ -129,11 +132,10 @@ export function OneRoofExplorer({ intro, className }: { intro: string; className
 
 /** Handwritten-feel hint pointing down at the tabs. Decorative: the intro already says it. */
 function Note({ className }: { className?: string }) {
+  const { translate } = useLanguage();
   return (
     <p aria-hidden className={cn("pointer-events-none flex select-none items-start gap-1 text-coral", className)}>
-      <span className="-rotate-2 whitespace-nowrap font-mono text-[0.8rem] tracking-[0.02em] sm:text-[0.82rem]">
-        choisissez votre business
-      </span>
+      <span className="-rotate-2 whitespace-nowrap font-mono text-[0.8rem] tracking-[0.02em] sm:text-[0.82rem]">{translate("choisissez votre business")}</span>
       <Doodle name="arrow" strokeWidth={2.4} delay={0.3} className="mt-1.5 h-7 w-9 shrink-0 rotate-[6deg] sm:h-8 sm:w-11" />
     </p>
   );
@@ -148,12 +150,13 @@ function AutoplayToggle({
   onToggle: () => void;
   className?: string;
 }) {
+  const { translate } = useLanguage();
   return (
     <button
       type="button"
       data-autoplay-toggle
       onClick={onToggle}
-      aria-label={stopped ? "Relancer le défilement automatique" : "Arrêter le défilement automatique"}
+      aria-label={stopped ? translate("Relancer le défilement automatique") : translate("Arrêter le défilement automatique")}
       className={cn(
         "grid size-12 shrink-0 place-items-center rounded-full text-sky/75 ring-1 ring-inset ring-sky/25 transition-colors duration-300 hover:bg-white/5 hover:text-white",
         className,

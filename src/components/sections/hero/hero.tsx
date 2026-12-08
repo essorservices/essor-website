@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -19,6 +20,8 @@ const cta = "w-full max-sm:h-[3.25rem] sm:w-auto";
  * vertical gaps follow the viewport height so short laptop screens still show the fan.
  */
 export function Hero() {
+  const { translate } = useLanguage();
+  const localHero = translate(hero);
   return (
     <Panel tone="white" aria-labelledby="hero-title" className="hero">
       <div className="flex flex-col sm:min-h-[min(calc(100svh-1.5rem),62rem)]">
@@ -29,7 +32,7 @@ export function Hero() {
             className="hero-in mt-5 max-w-[40rem] text-base leading-[1.6] text-navy/70 sm:mt-[clamp(1.1rem,2.8svh,1.75rem)] sm:text-xl sm:leading-[1.5]"
             style={at(0.5)}
           >
-            {hero.sub}
+            {localHero.sub}
           </p>
 
           <div
@@ -37,12 +40,12 @@ export function Hero() {
             style={at(0.62)}
           >
             <Magnetic className="w-full sm:w-auto">
-              <ButtonLink href={hero.primary.href} size="lg" className={cta}>
-                {hero.primary.label}
+              <ButtonLink href={localHero.primary.href} size="lg" className={cta}>
+                {localHero.primary.label}
               </ButtonLink>
             </Magnetic>
-            <ButtonLink href={hero.secondary.href} variant="outline" size="lg" className={cta}>
-              {hero.secondary.label}
+            <ButtonLink href={localHero.secondary.href} variant="outline" size="lg" className={cta}>
+              {localHero.secondary.label}
             </ButtonLink>
           </div>
         </Container>

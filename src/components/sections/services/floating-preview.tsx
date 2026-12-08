@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { motion, useSpring, useTransform, useVelocity, type MotionValue } from "motion/react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -32,8 +33,11 @@ export function FloatingPreview({
   y: MotionValue<number>;
   scale: MotionValue<number>;
 }) {
+  const { translate } = useLanguage();
+  const localServices = translate(services);
+  const localServicePreviews = translate(servicePreviews);
   // Keep the last service on the card while it fades out, instead of blanking it
-  const [shown, setShown] = useState<ServiceKey>(active ?? services[0].key);
+  const [shown, setShown] = useState<ServiceKey>(active ?? localServices[0].key);
   if (active !== null && active !== shown) setShown(active);
 
   // Lean into the direction of travel, then settle back
@@ -63,8 +67,8 @@ export function FloatingPreview({
             className="relative overflow-hidden rounded-[1.25rem] bg-sky shadow-lift ring-1 ring-navy/10"
             style={{ height: CARD_H }}
           >
-            {services.map((s) => {
-              const preview = servicePreviews[s.key];
+            {localServices.map((s) => {
+              const preview = localServicePreviews[s.key];
               const on = s.key === shown;
               return (
                 <motion.div
@@ -84,8 +88,8 @@ export function FloatingPreview({
             className="absolute -bottom-3.5 left-4 grid -rotate-3"
             style={{ scale: tagScale, originX: 0, originY: 1 }}
           >
-            {services.map((s) => {
-              const preview = servicePreviews[s.key];
+            {localServices.map((s) => {
+              const preview = localServicePreviews[s.key];
               return (
                 <span
                   key={s.key}
@@ -96,7 +100,7 @@ export function FloatingPreview({
                 >
                   <span className="size-1.5 rounded-full bg-coral" />
                   {preview.client}
-                  {preview.concept ? <span className="text-sky/70">· projet concept</span> : null}
+                  {preview.concept ? <span className="text-sky/70">{translate("· projet concept")}</span> : null}
                 </span>
               );
             })}

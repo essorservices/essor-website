@@ -36,7 +36,7 @@ export function FaqItem({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={(e) => onToggle(e.currentTarget)}
-          className="group/q grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 py-6 text-left sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-4 sm:py-7"
+          className="group/q grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 py-6 text-start sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-4 sm:py-7"
         >
           <span
             aria-hidden

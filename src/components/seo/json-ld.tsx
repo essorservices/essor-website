@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { services } from "@/content/services";
 import { site, socialLinks } from "@/content/site";
 
@@ -6,8 +7,12 @@ import { site, socialLinks } from "@/content/site";
  * Optional fields (e-mail, phone, area, social profiles) only appear once filled in `site`.
  */
 export function OrganizationJsonLd() {
-  const { email, phone, city } = site.contact;
-  const absolute = (path: string) => new URL(path, site.url).toString();
+  const { translate } = useLanguage();
+  const localSite = translate(site);
+  const localServices = translate(services);
+  const localSocialLinks = translate(socialLinks);
+  const { email, phone, city } = localSite.contact;
+  const absolute = (path: string) => new URL(path, localSite.url).toString();
 
   const data = {
     "@context": "https://schema.org",
@@ -15,18 +20,18 @@ export function OrganizationJsonLd() {
     // once the agency address is filled in; Google requires it for that type.
     "@type": "Organization",
     "@id": absolute("/#organisation"),
-    name: site.name,
-    ...(site.legalName !== site.name ? { legalName: site.legalName } : {}),
+    name: localSite.name,
+    ...(localSite.legalName !== localSite.name ? { legalName: localSite.legalName } : {}),
     url: absolute("/"),
     logo: absolute("/apple-icon.png"),
     image: absolute("/opengraph-image"),
-    description: site.description,
-    slogan: site.tagline,
-    knowsAbout: services.map((s) => s.title),
+    description: localSite.description,
+    slogan: localSite.tagline,
+    knowsAbout: localServices.map((s) => s.title),
     ...(email ? { email } : {}),
     ...(phone ? { telephone: phone } : {}),
     ...(city ? { areaServed: city } : {}),
-    ...(socialLinks.length > 0 ? { sameAs: socialLinks.map((s) => s.href) } : {}),
+    ...(localSocialLinks.length > 0 ? { sameAs: localSocialLinks.map((s) => s.href) } : {}),
   };
 
   return (

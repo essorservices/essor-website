@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { useState } from "react";
 
 /**
@@ -9,6 +10,7 @@ import { useState } from "react";
  * Keyboard focus on the toggle holds the band still, like hover does, until the visitor presses it.
  */
 export function PausableBand({ children }: { children: React.ReactNode }) {
+  const { translate } = useLanguage();
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
 
@@ -22,7 +24,7 @@ export function PausableBand({ children }: { children: React.ReactNode }) {
       <button
         type="button"
         aria-pressed={paused}
-        aria-label="Mettre en pause le défilement"
+        aria-label={translate("Mettre en pause le défilement")}
         onClick={() => {
           setHeld(false);
           setPaused((p) => !p);

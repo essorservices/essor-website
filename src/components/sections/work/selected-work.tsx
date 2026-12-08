@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { StickerTitle } from "@/components/sections/services/sticker-title";
 import { Container } from "@/components/ui/container";
 import { Panel } from "@/components/ui/panel";
@@ -24,20 +25,23 @@ const small = new Set([1, 2]);
 
 /** 03, "Projets": four projects in an asymmetric editorial layout. */
 export function SelectedWork() {
-  const featured = projects.slice(0, slots.length);
+  const { translate } = useLanguage();
+  const localProjects = translate(projects);
+  const localWorkIntro = translate(workIntro);
+  const featured = localProjects.slice(0, slots.length);
 
   return (
     <Panel id="projets" tone="white" aria-labelledby="projets-titre">
       <Container className="py-20 sm:py-28 lg:py-36">
         <Reveal className="max-w-[64rem]">
           <h2 id="projets-titre" className="text-display">
-            <StickerTitle text={workIntro.title} highlight={workIntro.highlight} />
+            <StickerTitle text={localWorkIntro.title} highlight={localWorkIntro.highlight} />
           </h2>
         </Reveal>
 
         <ul className="mt-12 flex flex-col gap-16 sm:mt-16 md:grid md:grid-cols-12 md:gap-x-6 md:gap-y-14 lg:mt-20 lg:gap-x-8 lg:gap-y-16">
           <Reveal as="li" className="md:col-span-5 md:col-start-8 md:row-start-1 lg:col-span-4 lg:col-start-9" delay={0.1}>
-            <p className="max-w-[30rem] text-lg text-navy/70 sm:text-xl">{workIntro.intro}</p>
+            <p className="max-w-[30rem] text-lg text-navy/70 sm:text-xl">{localWorkIntro.intro}</p>
           </Reveal>
 
           {featured.map((project, i) => (
@@ -54,7 +58,7 @@ export function SelectedWork() {
           ))}
 
           <Reveal as="li" className="md:col-span-5 md:col-start-1 md:row-start-3 md:mt-16 md:self-end lg:col-span-4 lg:mt-24">
-            <ConceptNote cta={workIntro.cta} className="md:mr-4" />
+            <ConceptNote cta={localWorkIntro.cta} className="md:mr-4" />
           </Reveal>
         </ul>
       </Container>

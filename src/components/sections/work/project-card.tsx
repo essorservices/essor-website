@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { Deliverable } from "@/components/deliverables";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import type { Project } from "@/content/projects";

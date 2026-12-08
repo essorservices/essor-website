@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "#language";
 import { AnimatePresence, motion } from "motion/react";
 import { useWatch } from "react-hook-form";
 import { cn } from "@/lib/cn";
@@ -21,8 +22,10 @@ export const inputClasses = cn(
 );
 
 export function OptionalTag() {
+  const { translate } = useLanguage();
+  const localFormCopy = translate(formCopy);
   return (
-    <span className="font-mono text-[0.7rem] font-normal uppercase tracking-[0.12em] text-navy/60">{formCopy.optional}</span>
+    <span className="font-mono text-[0.7rem] font-normal uppercase tracking-[0.12em] text-navy/60">{localFormCopy.optional}</span>
   );
 }
 
@@ -69,6 +72,7 @@ export function FieldHint({ id, children }: { id: string; children: React.ReactN
 
 /** Inline error: navy text (coral would fail contrast at this size) behind a coral badge. */
 export function FieldError({ id, message }: { id: string; message?: string }) {
+  const { translate } = useLanguage();
   return (
     <AnimatePresence initial={false}>
       {message ? (
@@ -87,7 +91,7 @@ export function FieldError({ id, message }: { id: string; message?: string }) {
           >
             !
           </span>
-          {message}
+          {translate(message)}
         </motion.p>
       ) : null}
     </AnimatePresence>
@@ -126,6 +130,7 @@ export function TextField({
       <input
         id={f.id}
         type={type}
+        dir={type === "text" ? "auto" : "ltr"}
         autoComplete={autoComplete}
         inputMode={inputMode}
         enterKeyHint={enterKeyHint}
@@ -143,27 +148,29 @@ export function TextField({
   );
 }
 
-const frNumber = new Intl.NumberFormat("fr-FR");
-
 /** Live "124 / 3 000 caractères" counter under the description. */
 function Counter({ id }: { id: string }) {
+  const { locale, translate } = useLanguage();
+  const numbers = new Intl.NumberFormat(locale);
   const value = useWatch<BriefInput, "description">({ name: "description" });
   const length = value?.length ?? 0;
   return (
     <p id={id} className="tabular shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-navy/60">
-      {formCopy.fields.description.counter(frNumber.format(length), frNumber.format(DESCRIPTION_MAX))}
+      {numbers.format(length)} / {numbers.format(DESCRIPTION_MAX)} {translate("caractères")}
     </p>
   );
 }
 
 export function DescriptionField() {
+  const { translate } = useLanguage();
+  const localFormCopy = translate(formCopy);
   const f = useBriefField("description");
   const counterId = `${f.id}-counter`;
-  const copy = formCopy.fields.description;
+  const copy = localFormCopy.fields.description;
   return (
     <div>
       <FieldLabel htmlFor={f.id}>{copy.label}</FieldLabel>
-      <textarea
+      <textarea dir="auto"
         id={f.id}
         rows={6}
         maxLength={DESCRIPTION_MAX}

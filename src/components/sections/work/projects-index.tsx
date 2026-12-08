@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { Container } from "@/components/ui/container";
 import { Doodle } from "@/components/ui/doodle";
 import { Panel } from "@/components/ui/panel";
@@ -18,7 +19,11 @@ const delay = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
  * Everything above the fold enters with CSS animations, so it shows before hydration.
  */
 export function ProjectsIndex() {
-  const items = projects.map((project) => ({
+  const { translate } = useLanguage();
+  const localProjects = translate(projects);
+  const localWorkCopy = translate(workCopy);
+  const localWorkIntro = translate(workIntro);
+  const items = localProjects.map((project) => ({
     slug: project.slug,
     services: project.services,
     card: <ProjectCard project={project} headingLevel="h2" />,
@@ -33,7 +38,7 @@ export function ProjectsIndex() {
               <span className="relative inline-block">
                 <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                   <span className="work-word" style={delay(0.05)}>
-                    {workCopy.index.title}
+                    {localWorkCopy.index.title}
                   </span>
                 </span>
                 <sup
@@ -41,7 +46,7 @@ export function ProjectsIndex() {
                   className="work-in tabular absolute left-full top-[0.12em] ml-[0.1em] font-mono text-[max(0.8rem,0.15em)] font-normal tracking-[0.08em] text-navy/60"
                   style={delay(0.5)}
                 >
-                  ({String(projects.length).padStart(2, "0")})
+                  ({String(localProjects.length).padStart(2, "0")})
                 </sup>
               </span>
               <span className="sr-only"> </span>
@@ -52,7 +57,7 @@ export function ProjectsIndex() {
                 <span className="relative inline-block">
                   <span className="work-pop origin-[20%_60%]" style={delay(0.45)}>
                     <Sticker rotate={-3.5} className="px-[0.32em] pb-[0.1em] pt-[0.04em]">
-                      {workIntro.highlight}
+                      {localWorkIntro.highlight}
                     </Sticker>
                   </span>
                   <Doodle
@@ -66,10 +71,10 @@ export function ProjectsIndex() {
           </div>
 
           <div className="work-in lg:col-span-4 lg:pb-[0.6rem]" style={delay(0.3)}>
-            <p className="max-w-[30rem] text-lg text-navy/70 sm:text-xl">{workIntro.intro}</p>
+            <p className="max-w-[30rem] text-lg text-navy/70 sm:text-xl">{localWorkIntro.intro}</p>
             <div className="mt-7 max-w-[30rem] border-t border-navy/10 pt-5">
               <ConceptTag />
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-navy/60">{workCopy.conceptNote}</p>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-navy/60">{localWorkCopy.conceptNote}</p>
             </div>
           </div>
         </div>

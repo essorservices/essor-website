@@ -1,3 +1,4 @@
+import { useLanguage } from "#language";
 import { Doodle } from "@/components/ui/doodle";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
@@ -30,12 +31,13 @@ const number = "font-mono text-[0.95rem] tabular leading-[1.9] sm:text-base sm:l
  * as its full stop, the two real senses of the word, then a third sense, the studio itself.
  */
 export function DictionaryEntry({ entry, titleId, className }: { entry: Entry; titleId: string; className?: string }) {
+  const { translate } = useLanguage();
   const ours = splitTail(entry.ours);
 
   return (
     <div className={className}>
       <h2 id={titleId} className="text-mega leading-[0.82] text-white [font-variation-settings:'opsz'_96,'wdth'_100]">
-        <span className="sr-only">{`Pourquoi ${entry.word}\u00A0?`}</span>
+        <span className="sr-only">{translate("Pourquoi essor ?")}</span>
         <Headword text={entry.word} />
       </h2>
 
